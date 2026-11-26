@@ -1,0 +1,67 @@
+/*
+  VOICE   quiet academic homepage, after Jon Barron's template
+  IDEA    one narrow column; each work is a row: moving picture left, citation right
+  PICTURE CAD rendering by default, real experiment video on hover (autoplay on touch)
+  COLOUR  white page, link blue #1772d0, orange hover, pale-yellow rows for first-author work
+  TYPE    Lato, three sizes; LAYOUT 820px column, 240px thumbnails, stacks under 640px
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#15171a);--ink:light-dark(#1d1d1f,#e7e7e9);--muted:light-dark(#5f6368,#a3a7ad);
+  --link:light-dark(#1772d0,#6fb1ff);--hover:light-dark(#f09228,#ffb15c);
+  --hl:light-dark(#ffffd0,#2c2a18);--line:light-dark(#e6e6e6,#2b2e33);--card:#ffffff;--ph:light-dark(#f2f2f2,#22252a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 'Lato',Verdana,Helvetica,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover,a:focus-visible{color:var(--hover)}
+a:focus-visible{outline:2px solid var(--hover);outline-offset:2px;border-radius:2px}
+main{max-width:820px;margin:0 auto;padding:36px 20px 56px}
+.is-hidden{display:none!important}
+
+/* header */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:32px;align-items:center;padding:8px 0 20px}
+.name{font-size:34px;line-height:1.1;font-weight:400;margin:0 0 4px;text-align:center}
+.name-ko{display:block;font-size:15px;color:var(--muted);margin-top:6px}
+.intro p{margin:12px 0}
+.links{text-align:center;margin-top:16px}
+.links a,.links span{white-space:nowrap}
+.sep{color:var(--muted);margin:0 6px}
+.mail{display:block;text-align:center;color:var(--muted);font-size:14px;margin-top:6px}
+.photo{width:200px;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--ph);display:grid;place-items:center;color:var(--muted);font-size:13px;overflow:hidden}
+
+/* sections */
+h2{font-size:22px;font-weight:400;margin:32px 0 6px}
+.lede{color:var(--muted);margin:0 0 10px}
+.item{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;padding:16px 18px;border-radius:8px}
+.item.hl{background:var(--hl)}
+.item+.item{margin-top:4px}
+.papertitle{font-weight:700}
+.authors strong{font-weight:700}
+.venue{font-style:italic}
+.item p{margin:6px 0 0}
+.meta{margin-top:4px}
+.badge{display:inline-block;font-size:12.5px;line-height:1.4;padding:1px 7px;border-radius:10px;background:light-dark(#fff0d9,#3b2c12);color:light-dark(#8a4b00,#ffcf8a);margin-left:6px;vertical-align:1px}
+
+/* thumbnails: rendering by default, video on hover */
+.thumb{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.thumb video{opacity:0;transition:opacity .25s ease}
+.thumb.on video{opacity:1}
+.thumb.ph{background:var(--ph);display:grid;place-items:center;color:var(--muted);font-size:13px;box-shadow:none}
+.hint{position:absolute;right:6px;bottom:6px;font-size:12px;line-height:1;padding:4px 6px;border-radius:4px;background:rgba(0,0,0,.55);color:#fff;transition:opacity .2s}
+.thumb.on .hint{opacity:0}
+
+/* compact lists */
+.list{margin:6px 0 0;padding-left:20px}
+.list li{margin:8px 0}
+.small{color:var(--muted);font-size:14px}
+footer{margin-top:40px;text-align:right;color:var(--muted);font-size:13.5px}
+
+@media (max-width:640px){
+  main{padding:24px 14px 40px}
+  .intro{grid-template-columns:1fr;gap:16px}
+  .photo{width:150px;margin:0 auto;order:-1}
+  .item{grid-template-columns:1fr;gap:12px;padding:14px 12px}
+  .thumb{max-width:420px}
+}
+@media (prefers-reduced-motion:reduce){.thumb video{transition:none}}

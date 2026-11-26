@@ -1,0 +1,106 @@
+% Public CV of Young Jin Gong. Build: cd cv && xelatex cv.tex && cp cv.pdf ../cv.pdf
+% No phone number or home address on purpose: this file is linked from the public homepage.
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Inter}[UprightFont=*-Regular,BoldFont=*-SemiBold,ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic,Path=./fonts/,Extension=.otf,Scale=0.92]
+% Korean name: Noto Sans CJK KR when installed, otherwise Malgun Gothic (ships with Windows)
+\IfFontExistsTF{Noto Sans CJK KR}{\newfontfamily\kr{Noto Sans CJK KR}}{\newfontfamily\kr{Malgun Gothic}}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{1D4E89}
+\definecolor{muted}{HTML}{555555}
+\usepackage[hidelinks,pdftitle={Young Jin Gong - CV},pdfauthor={Young Jin Gong}]{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\setlength{\parindent}{0pt}
+\raggedright
+\pagestyle{empty}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[{\color{accent}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\newcommand{\me}{\textbf{Young Jin Gong}}
+\newcommand{\entry}[3]{\begin{tabularx}{\linewidth}{@{}X r@{}}\textbf{#1} & {\color{muted}#2}\end{tabularx}\\[-1pt]#3\par\vspace{5pt}}
+\newcommand{\pub}[4]{\item #1, ``#2,'' \textit{#3}. \href{https://doi.org/#4}{\color{accent}doi:#4}}
+\setlist[enumerate]{leftmargin=18pt,itemsep=3pt,topsep=2pt,label={[\arabic*]}}
+\setlist[itemize]{leftmargin=12pt,itemsep=1pt,topsep=1pt}
+
+\begin{document}
+
+{\LARGE\bfseries Young Jin Gong} \quad {\Large\kr 공영진}\\[3pt]
+Researcher, AIDIN Robotics\\[2pt]
+{\color{muted}\href{mailto:androboy510@gmail.com}{androboy510@gmail.com} \enspace·\enspace
+\href{mailto:yj.gong@aidinrobotics.co.kr}{yj.gong@aidinrobotics.co.kr} \enspace·\enspace
+\href{https://yjgong510.github.io}{yjgong510.github.io} \enspace·\enspace
+\href{https://scholar.google.com/citations?user=_DBvw6cAAAAJ}{Google Scholar}}
+
+\section*{Research Interests}
+Soft pneumatic actuators and multi-DOF joint mechanisms; nonlinear pressure-dynamics modeling; model-based control
+(MPC, sliding-mode, computed-torque) of life-scale soft robotic manipulators.
+
+\section*{Experience}
+\entry{AIDIN Robotics}{Aug.\ 2026 -- present}{Researcher}
+
+\section*{Education}
+\entry{Ph.D. in Mechanical Engineering, Sungkyunkwan University}{Mar.\ 2020 -- Aug.\ 2026}{%
+Dissertation: \textit{Model Based Control of Soft Robotic Manipulator Driven by Pneumatic Artificial Muscle Actuator}\\
+Advisor: Prof.\ Hyouk Ryeol Choi (Robotics Innovatory)}
+\entry{B.S. in Mechanical Engineering, Sungkyunkwan University}{Mar.\ 2016 -- Feb.\ 2020}{%
+Thesis: \textit{Ionic Drone: A New Drone Combining an Ionic Propulsion System with a Soft Frame}\\
+Advisor: Prof.\ Hyouk Ryeol Choi}
+
+\section*{Journal Publications}
+\begin{enumerate}
+\pub{\me, J. H. Park, D. Shin, J. C. Koo, H. Moon, H. Rodrigue, H. R. Choi}{Design and Control of 2-DOF Differential Joint Driven by Soft Pneumatic Actuator for Versatile Soft Robotic Manipulator}{IEEE/ASME Transactions on Mechatronics, 2026}{10.1109/TMECH.2026.3727054}
+\pub{\me, D. H. Choo, D. Shin, H. R. Choi}{Model-Based Control of Soft Pneumatic Robotic Joints with On/Off Valves}{Actuators, 2026}{10.3390/act15060290}
+\pub{D. Shin, \me, Y. Choi, H. R. Choi}{A 3D-Printed Stretchable Planar Mesh Shape Memory Alloy Actuator with Tailorable Load-Stroke Behavior}{Actuators, 2026}{10.3390/act15090469}
+\pub{J. Yoon, H. Jeong, J. H. Park, \me, D. Shin, H.-W. Seo, S. J. Moon, H. R. Choi}{A Three-Finger Adaptive Gripper with Finger-Embedded Suction Cups for Enhanced Object Grasping Mechanism}{IEEE Robotics and Automation Letters, 2025}{10.1109/LRA.2024.3511428}
+\pub{D. Shin, K. Kim, S. Y. Yang, J. H. Park, \me, H. R. Choi}{Woven Fabric Muscle for Soft Wearable Robotic Application Using Two-Dimensional Zigzag Shape Memory Alloy Actuator}{Soft Robotics, 2024}{10.1089/soro.2023.0171}
+\pub{J. H. Park, S. Jeon, \me, J. Yoon, D. Shin, H.-W. Seo, B. G. Kim, J. C. Koo, H. Moon, H. Rodrigue, H. R. Choi}{Design and Applications of High Force Generation in 3D-Printed Pneumatic Artificial Muscles}{Actuators, 2024}{10.3390/act13110436}
+\pub{J. H. Park, K. Kim, \me, S. Y. Yang, S. T. Hwang, H. S. Jung, H. Moon, J. C. Koo, H. Rodrigue, H. R. Choi}{Cooperative Antagonistic Mechanism Driven by Bidirectional Pneumatic Artificial Muscles for Soft Robotic Joints}{Mechatronics, 2024}{10.1016/j.mechatronics.2023.103099}
+\pub{H. S. Jung, J. Y. Kim, S. Y. Yang, K. Kim, J. H. Park, \me, S. J. Moon, H. R. Choi}{Shape-Adaptive Electrostatic Soft Gripper With Transform Mechanism for Multifunctional Grips}{Journal of Mechanisms and Robotics, 2023}{10.1115/1.4055933}
+\pub{S. Y. Yang, K. Kim, J. U. Ko, S. Seo, S. T. Hwang, J. H. Park, H. S. Jung, \me, J. W. Suk, H. Rodrigue, H. Moon, J. C. Koo, J.-D. Nam, H. R. Choi}{Design and Control of Lightweight Bionic Arm Driven by Soft Twisted and Coiled Artificial Muscles}{Soft Robotics, 2023}{10.1089/soro.2021.0058}
+\pub{\me, S. T. Hwang, S. Y. Yang, K. Kim, J. H. Park, H. Jung, D. Shin, H. R. Choi}{Retractable Locking System Driven by Shape Memory Alloy Actuator for Lightweight Soft Robotic Application}{IEEE Robotics and Automation Letters, 2022 (presented at ICRA 2023)}{10.1109/LRA.2022.3213489}
+\pub{S. Y. Yang, K. Kim, S. Seo, D. Shin, J. H. Park, \me, H. R. Choi}{Hybrid Antagonistic System With Coiled Shape Memory Alloy and Twisted and Coiled Polymer Actuator for Lightweight Robotic Arm}{IEEE Robotics and Automation Letters, 2022}{10.1109/LRA.2022.3150875}
+\pub{J. So, U. Kim, Y. B. Kim, D.-Y. Seok, S. Y. Yang, K. Kim, J. H. Park, S. T. Hwang, \me, H. R. Choi}{Shape Estimation of Soft Manipulator Using Stretchable Sensor}{Cyborg and Bionic Systems, 2021}{10.34133/2021/9843894}
+\end{enumerate}
+
+\section*{Conference Presentations}
+\begin{enumerate}
+\item \me\ et al., ``Retractable Locking System Driven by Shape Memory Alloy Actuator for Lightweight Soft Robotic Application,'' \textit{IEEE ICRA 2023}, London, UK, May 2023. Oral.
+\item \me\ et al., ``Locking System with Ratchet Structure and Retractable Mechanism Compensating Force of Shape Memory Alloy Actuator,'' \textit{UR 2022}, Jeju, Korea, Jul.\ 2022. Oral.
+\item \me\ et al., ``Position and Stiffness Control of a Robotic Joint Driven by Bidirectional Cooperative Pneumatic Artificial Muscles,'' \textit{KRoC 2025}, Pyeongchang, Korea, Feb.\ 2025. Poster (in Korean).
+\item \me\ et al., ``Improving Vacuum Actuator Performance by Embedding Shape Memory Alloy Muscles,'' \textit{KRoC 2023}, Pyeongchang, Korea, Feb.\ 2023. Poster (in Korean).
+\item \me\ et al., ``Thermally Driven Lock-Switching System for Lightweight Soft Robots,'' \textit{KRoC 2022}, Pyeongchang, Korea, Feb.\ 2022. Poster (in Korean).
+\end{enumerate}
+
+\section*{Patents (Korea)}
+\begin{enumerate}
+\item H. R. Choi, \me, S. T. Hwang, S. Y. Yang, K. Kim, J. H. Park, ``Locking--Unlocking Mechanism for Soft Linear Actuators,'' KR 10-2482596 (registered).
+\item H. R. Choi, S. Y. Yang, K. Kim, S. T. Hwang, J. H. Park, \me, H. S. Jung, ``Arrangement of Thermally Driven Actuators and Bionic Arm,'' KR 10-2485764 (registered).
+\item H. R. Choi, H. S. Jung, S. Y. Yang, K. Kim, J. H. Park, \me, ``Shape-Adaptive Electrostatic Soft Gripper with Transform Mechanism for Multifunctional Grips,'' KR 10-2497668 (registered).
+\item H. R. Choi, J. H. Park, H. Jung, H. S. Jung, S. Y. Yang, K. Kim, S. T. Hwang, \me, ``Balloon-Type Skin Sensor Using a LiDAR Sensor Array,'' KR 10-2421449 (registered).
+\item H. R. Choi, H.-W. Seo, D. Shin, K. Kim, J. H. Park, \me, J. Yoon, ``Net-Fabric Actuator Using Zigzag Shape Memory Alloy Actuators,'' KR 10-2024-0151308 (pending).
+\item H. R. Choi, J. H. Park, D. H. Choo, \me, J. Yoon, D. Shin, H.-W. Seo, ``Double Kresling Rotary Soft Actuator,'' KR 10-2024-0141248 (pending).
+\item H. R. Choi, J. H. Park, \me, J. Yoon, D. Shin, H.-W. Seo, ``Flexible, Bistable 3D-Printed Pneumatic Linear Actuator,'' KR 10-2024-0131107 (pending).
+\item H. R. Choi, J. H. Park, \me, D. Shin, J. Yoon, H.-W. Seo, ``Flexible Actuator Capable of Bidirectional Force Transmission,'' KR 10-2024-0131106 (pending).
+\item H. R. Choi, D. Shin, K. Kim, J. H. Park, \me, H.-W. Seo, J. Yoon, ``Woven Actuator Using Planar Zigzag Shape Memory Alloy Actuators,'' KR 10-2024-0081405 (pending).
+\end{enumerate}
+
+\section*{Research Projects}
+\entry{Life-Scale Soft Pneumatic Cobot (BRL Phase 2)}{Mar.\ 2023 -- Feb.\ 2026}{%
+Basic Research Laboratory program, National Research Foundation of Korea (Ministry of Science and ICT). Lead student researcher across
+the four labs (PI: Prof.\ Hyouk Ryeol Choi); responsible for robot integration and control of the dual-arm soft pneumatic cobot.}
+\entry{Novel Soft Pneumatic Actuators for Life-Scale Robots (BRL Phase 1)}{Jul.\ 2020 -- Feb.\ 2023}{%
+Basic Research Laboratory program, National Research Foundation of Korea (Ministry of Science and ICT). Developed the positive/negative-pressure
+control system and multi-DOF joint mechanisms.}
+
+\section*{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{Control} & Model predictive control, sliding-mode and robust control, computed-torque control \\
+\textbf{Design} & SolidWorks, Inventor \\
+\textbf{Software} & MATLAB, LabVIEW, Python \\
+\end{tabularx}
+
+\vfill
+{\footnotesize\color{muted} Last updated November 2026}
+\end{document}

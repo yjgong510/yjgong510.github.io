@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Young Jin Gong</title>
+<meta name="description" content="Young Jin Gong — soft pneumatic actuators, mechanism design and model-based control for soft robotic manipulators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+<main>
+
+<!-- ============ INTRO ============ -->
+<section class="intro">
+  <div>
+    <h1 class="name">Young Jin Gong<span class="name-ko">공영진</span></h1>
+    <p>I am a Researcher at <a href="https://www.aidinrobotics.co.kr/">AIDIN Robotics</a>. I received my Ph.D. (2026) and B.S. (2020) in Mechanical Engineering from <a href="https://www.skku.edu/">Sungkyunkwan University</a>, where I worked in the <a href="https://swb.skku.edu/roboticsinnovatory/index.do">Robotics Innovatory</a> lab advised by Prof. Hyouk Ryeol Choi.</p>
+    <p>I build soft pneumatic robots that are strong and controllable enough to be useful: actuator and multi-DOF joint mechanisms, nonlinear pressure-dynamics modeling, and model-based control (MPC, sliding-mode, computed-torque) of life-scale soft robotic manipulators. During my Ph.D. I was the lead student researcher of a four-lab national research program on life-scale soft pneumatic cobots (PI: Prof. Hyouk Ryeol Choi).</p>
+    <div class="links">
+      <a href="mailto:androboy510@gmail.com">Email</a>
+      <span class="sep">/</span><a href="cv.pdf">CV</a><!-- public CV: source in cv/cv.tex, no phone number or address -->
+      <span><span class="sep">/</span><a href="https://scholar.google.com/citations?user=_DBvw6cAAAAJ">Google Scholar</a></span>
+      <span class="is-hidden"><span class="sep">/</span><a href="https://github.com/yjgong510">GitHub</a></span><!-- hidden until the profile has public projects -->
+    </div>
+    <span class="mail">androboy510@gmail.com &nbsp;·&nbsp; yj.gong@aidinrobotics.co.kr</span>
+  </div>
+  <img class="photo" src="images/profile.jpg" alt="Young Jin Gong">
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<h2 id="research">Research</h2>
+<p class="lede">Highlighted papers are first-author work. Hover over a picture to see the hardware move.</p>
+
+<div class="item hl">
+  <div class="thumb" data-video>
+    <img src="images/tmech_pick_place.jpg" alt="The 2-DOF soft pneumatic joint with a gripper placing a ping-pong ball at the upper release point" loading="lazy">
+    <video src="videos/tmech_pick_place.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <a href="https://doi.org/10.1109/TMECH.2026.3727054"><span class="papertitle">Design and Control of 2-DOF Differential Joint Driven by Soft Pneumatic Actuator for Versatile Soft Robotic Manipulator</span></a>
+    <div class="authors"><strong>Young Jin Gong</strong>, Jae Hyeong Park, Dongsu Shin, Ja Choon Koo, Hyungpil Moon, Hugo Rodrigue, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">IEEE/ASME Transactions on Mechatronics (T-MECH)</span>, 2026</div>
+    <div class="meta"><a href="https://doi.org/10.1109/TMECH.2026.3727054">paper</a> / <a href="videos/tmech_explainer.mp4">video</a> / supplementary video <a href="videos/tmech_supplementary_1.mp4">1</a>, <a href="videos/tmech_supplementary_2.mp4">2</a></div>
+    <p>A cable-differential shoulder joint that turns the push–pull strokes of two dual-chamber pneumatic actuators into pitch and roll. It reaches 180° pitch and ±100° roll at only ±50 kPa, delivers 5.09 N·m peak torque (2 kg at 30 cm) with a 2 Hz bandwidth, and an MPC cuts coupling-induced error by 72.5% compared with PID. Fitted with a pneumatic gripper, the joint completed 20 of 20 pick-and-place transfers and kept cycling in qualitative trials with hits and pushes.</p>
+  </div>
+</div>
+
+<div class="item hl">
+  <div class="thumb" data-video>
+    <img src="images/valve_cec.jpg" alt="Left: the 1-DOF bellows joint tracking a sinusoid; right: the paper's pneumatic schematic with the logged open valves lit, and the tracked angle" loading="lazy">
+    <video src="videos/valve_cec.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <a href="https://doi.org/10.3390/act15060290"><span class="papertitle">Model-Based Control of Soft Pneumatic Robotic Joints with On/Off Valves</span></a>
+    <div class="authors"><strong>Young Jin Gong</strong>, Dae Ho Choo, Dongsu Shin, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">Actuators</span>, 2026</div>
+    <div class="meta"><a href="https://doi.org/10.3390/act15060290">paper</a> / <a href="videos/valve_cec_full.mp4">video</a></div>
+    <p>A constrained equivalent-control PWM law that drives a dual-chamber bellows joint with four low-cost on/off valves while respecting their minimum pulse width. Against discrete sliding-mode control it cut RMS tracking error by 39.3% and pressure ripple by 34.5% in step-hold tests.</p>
+  </div>
+</div>
+
+<div class="item hl">
+  <div class="thumb" data-video>
+    <img src="images/rls.jpg" alt="CAD rendering of the retractable locking system mounted on the tendon-driven underactuated finger" loading="lazy">
+    <video src="videos/rls.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <a href="https://doi.org/10.1109/LRA.2022.3213489"><span class="papertitle">Retractable Locking System Driven by Shape Memory Alloy Actuator for Lightweight Soft Robotic Application</span></a>
+    <div class="authors"><strong>Young Jin Gong</strong>, Seong Taek Hwang, Sang Yul Yang, Kihyeon Kim, Jae Hyeong Park, Hosang Jung, Dongsu Shin, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">IEEE Robotics and Automation Letters (RA-L)</span>, 2022 <span class="badge">ICRA 2023 oral</span></div>
+    <div class="meta"><a href="https://doi.org/10.1109/LRA.2022.3213489">paper</a> / <a href="videos/rls_explainer.mp4">video</a> / <a href="videos/rls_ral_supplementary.mp4">supplementary video</a></div>
+    <p>A ballpoint-pen-style retractable switch engages or releases a ratchet lock with a single one-way SMA actuation, so an SMA-driven joint holds its pose without continuous heating. Holding a 1 kg load, the lock saved 5.6 W, and a 30 g underactuated finger with the lock held up to 3 kg without power.</p>
+    <p class="small">Earlier version: <em>Locking System with Ratchet Structure and Retractable Mechanism Compensating Force of Shape Memory Alloy Actuator</em>, UR 2022 (oral).</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb">
+    <img src="images/mesh_sma.jpg" alt="The planar SMA mesh stretched and contracted after heating, and the mesh compression sleeve on a forearm before and after activation" loading="lazy">
+  </div>
+  <div>
+    <a href="https://doi.org/10.3390/act15090469"><span class="papertitle">A 3D-Printed Stretchable Planar Mesh Shape Memory Alloy Actuator with Tailorable Load-Stroke Behavior</span></a>
+    <div class="authors">Dongsu Shin, <strong>Young Jin Gong</strong>, Youchan Choi, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">Actuators</span>, 2026</div>
+    <p>A thin, stretchable planar SMA mesh whose wire spans are clamped by 3D-printed beads. The span length is a single design knob: over 3–7 mm, peak stroke (30–81 mm) and optimal payload (7.8–3.9 N) follow linear rules. Separately built meshes repeat within about 1% over 30 cycles, and a four-zone tubular sleeve compresses the forearm zone by zone.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb" data-video>
+    <img src="images/fisc_gripper.jpg" alt="The three-finger suction gripper on a UR10 grasping a cylindrical object" loading="lazy">
+    <video src="videos/fisc_gripper.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <a href="https://doi.org/10.1109/LRA.2024.3511428"><span class="papertitle">A Three-Finger Adaptive Gripper with Finger-Embedded Suction Cups for Enhanced Object Grasping Mechanism</span></a>
+    <div class="authors">Jimin Yoon, Heeyeon Jeong, Jae Hyeong Park, <strong>Young Jin Gong</strong>, Dongsu Shin, Hyeon-Woong Seo, Seung Jae Moon, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">IEEE Robotics and Automation Letters (RA-L)</span>, 2025</div>
+    <p>A 5-DOF three-finger gripper with suction cups in the fingertips that cages objects passively and switches between finger, suction and hybrid grasps for logistics picking.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb" data-video>
+    <img src="images/fabric_muscle.jpg" alt="Fabric muscle worn on the thigh, lifting 2 kg, woven from zigzag SMA" loading="lazy">
+    <video src="videos/fabric_muscle.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <a href="https://doi.org/10.1089/soro.2023.0171"><span class="papertitle">Woven Fabric Muscle for Soft Wearable Robotic Application Using Two-Dimensional Zigzag Shape Memory Alloy Actuator</span></a>
+    <div class="authors">Dongsu Shin, Kihyeon Kim, Sang Yul Yang, Jae Hyeong Park, <strong>Young Jin Gong</strong>, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">Soft Robotics</span>, 2024</div>
+    <p>A 7.5 g fabric muscle woven from zigzag SMA actuators that lifts 2 kg with 40% contraction.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb">
+    <img src="images/printed_pam.jpg" alt="3D-printed bellows muscles at three scales lifting 3, 18 and 57 kg" loading="lazy">
+  </div>
+  <div>
+    <a href="https://doi.org/10.3390/act13110436"><span class="papertitle">Design and Applications of High Force Generation in 3D-Printed Pneumatic Artificial Muscles</span></a>
+    <div class="authors">Jae Hyeong Park, Seungweon Jeon, <strong>Young Jin Gong</strong>, Jimin Yoon, Dongsu Shin, Hyeon-Woong Seo, Bo Geun Kim, Ja Choon Koo, Hyungpil Moon, Hugo Rodrigue, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">Actuators</span>, 2024</div>
+    <p>A scalable 3D-printed bellows muscle (UniBPAM) with 21.5% more force from geometry optimization, lifting up to 57 kg at large scale; a bidirectional variant drives robotic joints.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb" data-video>
+    <img src="images/bipam_joint.jpg" alt="The cooperative antagonistic joint lifting a 2 kg weight through its range of motion" loading="lazy">
+    <video src="videos/bipam_joint.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <a href="https://doi.org/10.1016/j.mechatronics.2023.103099"><span class="papertitle">Cooperative Antagonistic Mechanism Driven by Bidirectional Pneumatic Artificial Muscles for Soft Robotic Joints</span></a>
+    <div class="authors">Jae Hyeong Park, Kihyeon Kim, <strong>Young Jin Gong</strong>, Sang Yul Yang, Seong Taek Hwang, Ho Sang Jung, Hyungpil Moon, Ja Choon Koo, Hugo Rodrigue, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">Mechatronics</span>, 2024</div>
+    <p>A tendon-through bidirectional pneumatic muscle and a cooperative antagonistic pair with 2.58× the torque density of a classic antagonistic joint; a 380 g arm lifts 2 kg.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb">
+    <img src="images/ea_dea_gripper.jpg" alt="EA-DEA pad gripper and the transform mechanism switching between shear and normal force modes" loading="lazy">
+  </div>
+  <div>
+    <a href="https://doi.org/10.1115/1.4055933"><span class="papertitle">Shape-Adaptive Electrostatic Soft Gripper With Transform Mechanism for Multifunctional Grips</span></a>
+    <div class="authors">Ho Sang Jung, Ji Yeop Kim, Sang Yul Yang, Kihyeon Kim, Jae Hyeong Park, <strong>Young Jin Gong</strong>, Seung Jae Moon, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">Journal of Mechanisms and Robotics</span>, 2023</div>
+    <p>An electroadhesive dielectric-elastomer pad gripper that wraps curved objects, releases thin items in under 0.2 s, and changes posture for three grip modes.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb" data-video>
+    <img src="images/bionic_arm.jpg" alt="The 1.1 kg bionic arm and a bundle of twisted-and-coiled muscles lifting 2 kg" loading="lazy">
+    <video src="videos/bionic_arm.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <a href="https://doi.org/10.1089/soro.2021.0058"><span class="papertitle">Design and Control of Lightweight Bionic Arm Driven by Soft Twisted and Coiled Artificial Muscles</span></a>
+    <div class="authors">Sang Yul Yang, Kihyeon Kim, Jeong U. Ko, Sungwon Seo, Seong Taek Hwang, Jae Hyeong Park, Ho Sang Jung, <strong>Young Jin Gong</strong>, Ji Won Suk, Hugo Rodrigue, Hyungpil Moon, Ja Choon Koo, Jae-do Nam, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">Soft Robotics</span>, 2023</div>
+    <p>A bionic arm driven by twisted-and-coiled polymer muscles, with a 100° elbow and a 3-DOF hand.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb" data-video>
+    <img src="images/hybrid_arm.jpg" alt="Lightweight robotic arm and the hybrid antagonistic TCA–SMA system" loading="lazy">
+    <video src="videos/hybrid_arm.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <a href="https://doi.org/10.1109/LRA.2022.3150875"><span class="papertitle">Hybrid Antagonistic System With Coiled Shape Memory Alloy and Twisted and Coiled Polymer Actuator for Lightweight Robotic Arm</span></a>
+    <div class="authors">Sang Yul Yang, Kihyeon Kim, Sungwon Seo, Dongsu Shin, Jae Hyeong Park, <strong>Young Jin Gong</strong>, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">IEEE Robotics and Automation Letters (RA-L)</span>, 2022</div>
+    <p>Pairing SMA and TCP actuators antagonistically offsets each one's weaknesses, enabling a 1 kg, 4-DOF robotic arm.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb">
+    <img src="images/shape_sensor.jpg" alt="Soft manipulator covered with stretchable strain sensors" loading="lazy">
+  </div>
+  <div>
+    <a href="https://doi.org/10.34133/2021/9843894"><span class="papertitle">Shape Estimation of Soft Manipulator Using Stretchable Sensor</span></a>
+    <div class="authors">Jinho So, Uikyum Kim, Yong Bum Kim, Dong-Yeop Seok, Sang Yul Yang, Kihyeon Kim, Jae Hyeong Park, Seong Tak Hwang, <strong>Young Jin Gong</strong>, Hyouk Ryeol Choi</div>
+    <div class="meta"><span class="venue">Cyborg and Bionic Systems</span>, 2021</div>
+    <p>Skin-like MWCNT–silicone strain sensors reconstruct the full shape of a soft manipulator from measured curvature.</p>
+  </div>
+</div>
+
+<!-- ============ PROJECTS ============ -->
+<h2 id="projects">Projects</h2>
+
+<div class="item">
+  <div class="thumb" data-video>
+    <img src="images/brl2.jpg" alt="Dual-arm 9-DOF soft pneumatic cobot holding a water bottle next to a paper cup" loading="lazy">
+    <video src="videos/brl2.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <span class="papertitle">Life-Scale Soft Pneumatic Cobot — Basic Research Laboratory, Phase 2</span>
+    <div class="meta">National Research Foundation of Korea (Ministry of Science and ICT), 2023.03 – 2026.02 · <strong>Lead student researcher</strong> (PI: Prof. Hyouk Ryeol Choi)</div>
+    <div class="meta"><a href="videos/brl2_highlights.mp4">highlight video</a></div>
+    <p>Four-lab program (Choi, Koo, Moon and Rodrigue labs) building a life-scale soft pneumatic cobot. Each side of the final dual-arm robot has 9 DOF: a 3-DOF tendon–pulley shoulder, an elbow and a 2-DOF forearm driven by linear and rotary soft actuators, and a 3-DOF soft hand, all supplied by multi-channel positive/negative-pressure power packs. The arm holds 7 kg on every shoulder axis, moves away when its balloon skin is pressed, and picks up a water bottle and tilts it over a cup in a pouring motion; inside an inflatable body, the robot high-fives, shakes hands and hugs people. As the lead student researcher across the four labs, I was responsible for robot integration and control.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb" data-video>
+    <img src="images/brl1.jpg" alt="Soft pneumatic arm handing over a dumbbell, and the same arm with its skin cover pouring water into a cup" loading="lazy">
+    <video src="videos/brl1.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <span class="papertitle">Novel Soft Pneumatic Actuators for Life-Scale Robots — Basic Research Laboratory, Phase 1</span>
+    <div class="meta">National Research Foundation of Korea (Ministry of Science and ICT), 2020.07 – 2023.02</div>
+    <div class="meta"><a href="videos/brl1_highlights.mp4">highlight video</a></div>
+    <p>Scaled soft pneumatic actuation up to a life-size arm: a cooperative antagonistic joint, a 3-DOF forearm driven by three linear actuators, an upper arm whose hyper-vacuum actuators lift 50 kg, multi-valve positive/negative-pressure feedback control, and a balloon skin sensor, integrated into a soft pneumatic arm that hands over a dumbbell and pours water. The multi-valve pressure-regulation system built here later carried the joint-level MPC of my dissertation and T-MECH paper. Selected as an outstanding project among about 100 programs, which earned a three-year follow-on. I developed the pressure-control system and multi-DOF joint mechanisms.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb" data-video>
+    <img src="images/arm4dof_render.jpg" alt="CAD rendering of the 4-DOF soft pneumatic manipulator" loading="lazy">
+    <video src="videos/thesis.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <span class="papertitle">Ph.D. Dissertation — Model Based Control of Soft Robotic Manipulator Driven by Pneumatic Artificial Muscle Actuator</span>
+    <div class="meta">Sungkyunkwan University, 2026</div>
+    <div class="meta"><a href="videos/thesis_explainer.mp4">video</a></div>
+    <p>From actuator and joint design to arm-level control of a 4-DOF soft pneumatic arm. Computed-torque control sets the joint torques, and an inner loop realizes them through 16 high-speed on/off valves: either as paired chamber-pressure references tracked by sliding-mode control (CTC-SMC, mean trajectory RMSE 2.64 ± 0.21° over repeated waypoint trials), or as a hybrid valve-mode scheme with constrained equivalent control (CTC-C-EC) that cut valve switching edges to 26.5% and total valve on-time to 29.9% of CTC-SMC, at the cost of a wider hold error band.</p>
+  </div>
+</div>
+
+<div class="item">
+  <div class="thumb" data-video>
+    <img src="images/pneusma.jpg" alt="A vacuum pneumatic muscle, four SMA springs, and the combined Pneu-SMA actuator" loading="lazy">
+    <video src="videos/pneusma.mp4" muted loop playsinline preload="none"></video>
+    <span class="hint">▶ hover</span>
+  </div>
+  <div>
+    <span class="papertitle">Vacuum Actuator Reinforced with Embedded SMA Muscles</span>
+    <div class="meta">KRoC 2023 (poster)</div>
+    <div class="meta"><a href="videos/pneusma_explainer.mp4">video</a></div>
+    <p>Four SMA springs placed in the otherwise empty chamber of a vacuum pneumatic artificial muscle. Lifting 10 kg, vacuum contracted the actuator to a strain of 0.26 and heating the SMA added another 0.14; in blocked-force tests the SMA raised the 131 N vacuum force by 26 N (about 20%) without making the actuator any larger.</p>
+  </div>
+</div>
+
+<!-- ============ PATENTS ============ -->
+<h2 id="patents">Patents</h2>
+<p class="lede">Korean patents; inventors listed as on the filing.</p>
+<ul class="list">
+  <li><span class="papertitle">Locking–Unlocking Mechanism for Soft Linear Actuators</span><br>H. R. Choi, <strong>Y. J. Gong</strong>, S. T. Hwang, S. Y. Yang, K. Kim, J. H. Park · KR 10-2482596 (registered)</li>
+  <li><span class="papertitle">Arrangement of Thermally Driven Actuators and Bionic Arm</span><br>H. R. Choi, S. Y. Yang, K. Kim, S. T. Hwang, J. H. Park, <strong>Y. J. Gong</strong>, H. S. Jung · KR 10-2485764 (registered)</li>
+  <li><span class="papertitle">Shape-Adaptive Electrostatic Soft Gripper with Transform Mechanism for Multifunctional Grips</span><br>H. R. Choi, H. S. Jung, S. Y. Yang, K. Kim, J. H. Park, <strong>Y. J. Gong</strong> · KR 10-2497668 (registered)</li>
+  <li><span class="papertitle">Balloon-Type Skin Sensor Using a LiDAR Sensor Array</span><br>H. R. Choi, J. H. Park, H. Jung, H. S. Jung, S. Y. Yang, K. Kim, S. T. Hwang, <strong>Y. J. Gong</strong> · KR 10-2421449 (registered)</li>
+  <li><span class="papertitle">Net-Fabric Actuator Using Zigzag Shape Memory Alloy Actuators</span><br>H. R. Choi, H.-W. Seo, D. Shin, K. Kim, J. H. Park, <strong>Y. J. Gong</strong>, J. Yoon · KR 10-2024-0151308 (pending)</li>
+  <li><span class="papertitle">Double Kresling Rotary Soft Actuator</span><br>H. R. Choi, J. H. Park, D. H. Choo, <strong>Y. J. Gong</strong>, J. Yoon, D. Shin, H.-W. Seo · KR 10-2024-0141248 (pending)</li>
+  <li><span class="papertitle">Flexible, Bistable 3D-Printed Pneumatic Linear Actuator</span><br>H. R. Choi, J. H. Park, <strong>Y. J. Gong</strong>, J. Yoon, D. Shin, H.-W. Seo · KR 10-2024-0131107 (pending)</li>
+  <li><span class="papertitle">Flexible Actuator Capable of Bidirectional Force Transmission</span><br>H. R. Choi, J. H. Park, <strong>Y. J. Gong</strong>, D. Shin, J. Yoon, H.-W. Seo · KR 10-2024-0131106 (pending)</li>
+  <li><span class="papertitle">Woven Actuator Using Planar Zigzag Shape Memory Alloy Actuators</span><br>H. R. Choi, D. Shin, K. Kim, J. H. Park, <strong>Y. J. Gong</strong>, H.-W. Seo, J. Yoon · KR 10-2024-0081405 (pending)</li>
+</ul>
+
+<!-- ============ TALKS ============ -->
+<h2 id="talks">Conference Presentations</h2>
+<ul class="list">
+  <li><span class="papertitle">Retractable Locking System Driven by Shape Memory Alloy Actuator for Lightweight Soft Robotic Application</span><br>IEEE ICRA 2023, London · oral</li>
+  <li><span class="papertitle">Locking System with Ratchet Structure and Retractable Mechanism Compensating Force of Shape Memory Alloy Actuator</span><br>UR 2022, Jeju · oral</li>
+  <li><span class="papertitle">Position and Stiffness Control of a Robotic Joint Driven by Bidirectional Cooperative Pneumatic Artificial Muscles</span><br>KRoC 2025, Pyeongchang · poster (in Korean)</li>
+  <li><span class="papertitle">Improving Vacuum Actuator Performance by Embedding Shape Memory Alloy Muscles</span><br>KRoC 2023, Pyeongchang · poster (in Korean)</li>
+  <li><span class="papertitle">Thermally Driven Lock-Switching System for Lightweight Soft Robots</span><br>KRoC 2022, Pyeongchang · poster (in Korean)</li>
+</ul>
+
+<footer>
+  Website template from <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron</a>. Last updated Nov 2026.
+</footer>
+
+</main>
+<script>
+{
+  const thumbs=[...document.querySelectorAll('.thumb[data-video]')];
+  const canHover=window.matchMedia('(hover: hover)').matches;
+  const play=t=>{const v=t.querySelector('video');if(!v)return;if(v.preload==='none')v.preload='auto';const p=v.play();t.classList.add('on');if(p&&p.catch)p.catch(()=>t.classList.remove('on'))};
+  const stop=t=>{const v=t.querySelector('video');if(!v)return;v.pause();t.classList.remove('on')};
+  if(canHover){
+    for(const t of thumbs){
+      t.addEventListener('mouseenter',()=>play(t));
+      t.addEventListener('mouseleave',()=>stop(t));
+      t.tabIndex=0;t.addEventListener('focus',()=>play(t));t.addEventListener('blur',()=>stop(t));
+    }
+  }else if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?play(e.target):stop(e.target)}},{threshold:0.6});
+    for(const t of thumbs)io.observe(t);
+  }
+}
+</script>
+</body>
+</html>
