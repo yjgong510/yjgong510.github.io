@@ -1,6 +1,8 @@
 """BRL Phase 2 highlight reel (960x720) and thumbnail loop (640x480).
 
 Facts come from the BRL final report (공개용 v5) and the research-summary slides.
+The avoidance shots carry a live top view of the balloon skin sensor (brl2_tacts.py): the logged contact angle, the
+pressed zone and the direction the arm moves, synced to the logged run; the reel adds the measured shoulder angles.
 The hover strings three shots together (no speed labels): touching the balloon skin moves the arm away, the pouring
 motion, and a hug inside the inflatable body.
 Usage: python3 brl2_video.py OUT_DIR [--hover-only]
@@ -11,6 +13,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paths import PHD, WORK
 from reel import *
+from brl2_tacts import Run, AvoidPanel, Inset, log_time
 
 OUT = sys.argv[1]
 M = PHD + '/05.연구/00.Multi DoF joint/01.Movie/'
@@ -21,9 +24,10 @@ DOWN = M + '260406_BRL_last/Put_Down_Water_Bottle_edited.mp4'
 HRI = M + '260405_BRL_edited/'
 POUR_CROP = 'crop=1160:870:210:100'
 PW = 540   # width of the portrait video panel
+AV_SS, AV_DUR, AV_SPEED = 0.5, 14.1, 1.5   # reel avoidance shot: zones 3, 1, 2, 4 each trigger a move
 
 cad = Image.open(WORK + '/brl/shoulder_cad.png').convert('RGB')
-zones = Image.open(WORK + '/brl/pim/p-029.png').convert('RGB').crop((0, 0, 470, 501))
+RUN = Run()
 
 
 def split_scene(path, ss, dur, crop, speed, panel, speed_txt):
@@ -31,6 +35,16 @@ def split_scene(path, ss, dur, crop, speed, panel, speed_txt):
         im = Image.new('RGB', (W, H), 'white')
         im.paste(fr, (0, 0)); im.paste(panel, (PW, 0))
         tag(im, speed_txt, 14, H - 14)
+        yield im
+
+
+def avoid_scene():
+    head, lay = side_panel(PW, 'Touch the skin, the arm moves away')
+    panel = AvoidPanel(RUN, head, lay['fig_y'], log_time(AV_SS), log_time(AV_SS + AV_DUR))
+    for k, fr in enumerate(frames(AVOID, AV_SS, AV_DUR, 'crop=1080:1440:0:120', (PW, H), AV_SPEED)):
+        im = Image.new('RGB', (W, H), 'white')
+        im.paste(fr, (0, 0)); im.paste(panel.render(log_time(AV_SS + k * AV_SPEED / FPS)), (PW, 0))
+        tag(im, f'{AV_SPEED:g}×', 14, H - 14)
         yield im
 
 
@@ -71,15 +85,10 @@ p1, _ = side_panel(PW, '3-DOF tendon–pulley shoulder', cad, 300, [
     'Driven by bidirectional linear soft actuators',
     'Holds 7 kg on every shoulder axis (abduction to 40°, the other axes ±40°)',
     'Joint PID control: 0.99°, 0.33°, 3.01° steady-state error'])
-p2, _ = side_panel(PW, 'Touch the skin, the arm moves away', zones, 240, [
-    'A balloon skin sensor (TACTS) on the upper arm reports where it is pressed',
-    'Four 90° zones around the arm, each mapped to one shoulder motion away from the contact',
-    '6-DOF arm: 3-DOF shoulder, 2-DOF upper arm and forearm, 1-DOF hand'])
-
 if '--hover-only' not in sys.argv:
     w = Writer(OUT + '/brl2_highlights.mp4', crf=24)
     w.scene(split_scene(KG7, 0, 32, 'crop=1080:1440:0:240', 4, p1, '4×'))
-    w.scene(split_scene(AVOID, 0.5, 12, 'crop=1080:1440:0:120', 1.5, p2, '1.5×'))
+    w.scene(avoid_scene())
     still = {}
     w.scene(full_scene(POUR, 1.8, 23.6, 2, '9-DOF dual-arm soft cobot · 2×', [
         (0.0, 'Two 9-DOF soft arms: a 6-DOF arm and a 3-DOF hand on each side'),
@@ -106,9 +115,15 @@ def hover_label(im, txt):
 SHOTS = [(AVOID, 0.8, 4.8, 'crop=1080:810:0:320', 1.2, 'Touch the skin: the arm moves away'),
          (POUR, 12.0, 13.4, POUR_CROP, 3.0, 'Pouring motion'),
          (HRI + '03.Hug_2_1.5x.mp4', 1.6, 6.0, 'crop=1080:810:0:640', 1.5, 'Hug')]
+inset = Inset(RUN)
 parts = []
 for src, ss, dur, vf, sp, lab in SHOTS:
-    parts.append([hover_label(fr, lab) for fr in frames(src, ss, dur, vf, (640, 480), sp)])
+    part = []
+    for k, fr in enumerate(frames(src, ss, dur, vf, (640, 480), sp)):
+        if src == AVOID:
+            inset.paste(fr, log_time(ss + k * sp / FPS), (640 - 12 - inset.w, 12))
+        part.append(hover_label(fr, lab))
+    parts.append(part)
 parts[1] += [parts[1][-1]] * int(0.6 * FPS)                  # rest on the tilted bottle before the cut
 XF = int(0.4 * FPS)
 seq = []

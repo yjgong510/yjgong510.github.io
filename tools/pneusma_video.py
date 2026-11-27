@@ -177,9 +177,7 @@ def scene_force(dur=9.0):
 
 
 def hover():
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '640x480', '-r', '30', '-i', '-',
-                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT_HOVER],
-                         stdin=subprocess.PIPE)
+    lw = LoopWriter(OUT_HOVER, crf=24)                                             # crossfaded loop seam
     fb = fnt('Bold', 30); fs = fnt('Bold', 64); fl = fnt('Regular', 22)
     for i, fr in enumerate(frames(LIFT, 0, 42.5, VF, (288, 480), speed=3.0)):   # no input seek (see docstring)
         ts = i / FPS * 3.0
@@ -205,8 +203,8 @@ def hover():
             g.line((sx(v), 340, sx(v), 350), fill=(120, 120, 120), width=2)
             g.text((sx(v), 354), lab, font=fl, fill=GREY, anchor='mt')
         g.text((465, 420), '10 kg load', font=fb, fill=INK, anchor='mm')
-        p.stdin.write(im.tobytes())
-    p.stdin.close(); p.wait()
+        lw.put(im)
+    print('hover seconds', lw.close())
 
 
 if __name__ == '__main__':

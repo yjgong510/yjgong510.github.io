@@ -136,3 +136,30 @@ class Writer:
             self._put(im)
         self.p.stdin.close(); self.p.wait()
         return round(self.n / FPS, 1)
+
+
+class LoopWriter:
+    """Streams a hover loop (640x480 by default, no audio) to ffmpeg. The first xf frames are held back and the last xf
+    frames are crossfaded into them, so the loop restarts without a jump (output = input frames - xf)."""
+    def __init__(self, out, size=(640, 480), xf=0.4, crf=24):
+        self.xf = int(round(xf * FPS))
+        self.head, self.tail, self.n = [], [], 0
+        self.p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{size[0]}x{size[1]}',
+                                   '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(crf),
+                                   '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+
+    def _put(self, im):
+        self.p.stdin.write(im.tobytes()); self.n += 1
+
+    def put(self, im):
+        if len(self.head) < self.xf:
+            self.head.append(im); return
+        self.tail.append(im)
+        if len(self.tail) > self.xf:
+            self._put(self.tail.pop(0))
+
+    def close(self):
+        for q, (a, b) in enumerate(zip(self.tail, self.head)):
+            self._put(Image.blend(a, b, (q + 1) / (len(self.head) + 1)))
+        self.p.stdin.close(); self.p.wait()
+        return round(self.n / FPS, 2)

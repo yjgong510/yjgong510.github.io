@@ -108,13 +108,11 @@ for sc in (s1(), s2(), s3(), s4(), s5(None)):
     w.scene(sc)
 print('reel seconds', w.close())
 
-# ---- thumbnail loop: both demos side by side, plain footage ----
-enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '640x480', '-r', str(FPS), '-i', '-',
-                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-                        OUT + '/brl1.mp4'], stdin=subprocess.PIPE)
+# ---- thumbnail loop: both demos side by side, plain footage, crossfaded loop seam ----
+lw = LoopWriter(OUT + '/brl1.mp4', crf=24)
 for fa, fb in pair(320, 480):
-    im = Image.new('RGB', (640, 480)); im.paste(fa, (0, 0)); im.paste(fb, (320, 0)); enc.stdin.write(im.tobytes())
-enc.stdin.close(); enc.wait()
+    im = Image.new('RGB', (640, 480)); im.paste(fa, (0, 0)); im.paste(fb, (320, 0)); lw.put(im)
+print('hover seconds', lw.close())
 a = next(frames(DUMB, 6.5, 0.2, 'crop=1080:1620:0:0', (400, 600)))
 b = next(frames(WATER, 10.5, 0.2, 'crop=1050:1575:8:0', (400, 600)))
 st = Image.new('RGB', (800, 600)); st.paste(a, (0, 0)); st.paste(b, (400, 0)); st.save(OUT + '/brl1.jpg', quality=88)

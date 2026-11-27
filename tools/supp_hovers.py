@@ -1,12 +1,14 @@
 """Hover loops (640x480) for the co-author papers, cut from each paper's published supplementary video.
 Panels are cropped and scaled proportionally only; source speed labels and captions are cropped out.
+The loop seam is crossfaded (reel.LoopWriter). A panel's start can be a list of contiguous (start, seconds, speed)
+pieces, so long holds in the source play fast while the motion stays near real time.
 Usage: python3 supp_hovers.py OUTDIR [name ...] [--preview]
 """
-import subprocess, sys, os
+import sys, os
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paths import PHD, WORK
-from reel import frames
+from reel import frames, LoopWriter
 from fonts import font
 F_LAB = font(True, 28)
 
@@ -26,8 +28,10 @@ def crop(w, h, x, y):
 ITEMS = {
     # CoAM slide: animated schematic and the joint lifting 2 kg to 117 deg (header bar cropped off)
     'bipam': [(BIPAM, 55.5, 30.5, crop(828, 621, 236, 78), (640, 480), 3.0, 0)],
-    # finger-suction combined grasp: suction lifts the box, then the fingers close around it
-    'fisc': [(FISC, 88.0, 20.0, crop(440, 330, 420, 140), (640, 480), 2.0, 0)],
+    # finger-suction combined grasp: descend, suction contact (the video's zoomed-in hold, played fast), lift by suction,
+    # hold (fast), the fingers close around the box, hold (fast)
+    'fisc': [(FISC, [(88.0, 2.2, 1.5), (90.2, 5.6, 10.0), (95.8, 2.5, 1.5), (98.3, 6.4, 8.0), (104.7, 2.0, 1.0), (106.7, 2.3, 4.0)],
+              None, crop(440, 330, 420, 140), (640, 480), None, 0)],
     # left: lifting 2 kg on the bench (lower half of the muscle and the weight); right: biceps-flexion assist
     'fabric': [(FABRIC, 69.0, 28.0, crop(500, 752, 711, 310), (319, 480), 2.8, 0),
                (FABRIC, 101.5, 11.5, crop(608, 915, 656, 165), (319, 480), 1.15, 321)],
@@ -57,9 +61,18 @@ def compose(clips, panels, i):
     return im
 
 
+def panel_frames(p):
+    src, start, dur, vf, size, speed = p[:6]
+    pieces = start if isinstance(start, list) else [(start, dur, speed)]
+    out = []
+    for s0, d0, sp in pieces:
+        out += list(frames(src, s0, d0, vf, size, sp))
+    return out
+
+
 def render(name, out, preview=False):
     panels = ITEMS[name]
-    clips = [list(frames(p[0], p[1], p[2], p[3], p[4], p[5])) for p in panels]
+    clips = [panel_frames(p) for p in panels]
     n = max(len(c) for c in clips)
     if preview:
         sheet = Image.new('RGB', (640 * 3 + 8, 480), 'white')
@@ -67,13 +80,10 @@ def render(name, out, preview=False):
             sheet.paste(compose(clips, panels, int(n * f)), (j * 644, 0))
         sheet.save(out.replace('.mp4', '_preview.jpg'), quality=85)
         return n / 30
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '640x480', '-r', '30',
-                          '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '25', '-pix_fmt', 'yuv420p',
-                          '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    w = LoopWriter(out, crf=25)
     for i in range(n):
-        p.stdin.write(compose(clips, panels, i).tobytes())
-    p.stdin.close(); p.wait()
-    return n / 30
+        w.put(compose(clips, panels, i))
+    return w.close()
 
 
 if __name__ == '__main__':
