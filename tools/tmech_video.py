@@ -6,7 +6,7 @@ onsets (step tests) or the tracked end-effector ball (square trajectory):
   pitch steps   t_raw = t_data + 16.79  (04.qp_2_0_.MOV, 1x  <-> 04.qp_2_processed_o.xlsx)
   roll steps    t_raw = t_data - 6.37   (08.qr_o.MOV, 1x      <-> 08.qr_processed_o.xlsx)
   1 kg + g-comp t_data = 3.9951 t_video + 19.390  (00._x4_edited.mp4        <-> 00_processed.xlsx)
-  square        t_data = 7.9970 t_clip + 9.130    (사각 궤적 작은거_8배, 10.16 cm square <-> 78.240813_사각실험/05.사각_6_텐던 조정.xlsx;
+  square        t_data = 7.9970 t_clip + 9.130    (사각 궤적 작은거_8배, 10.15 cm square <-> 78.240813_사각실험/05.사각_6_텐던 조정.xlsx;
                 tracked ball x, y regressed on the logged angles: R^2 0.9985, residual 2.9 / 1.3 px)
   coupled hold  t_raw = t_data + 5.77   (Movie/raw/04.IMG_3143.MOV, 1x <-> 79.240813_각각제어 영상 촬영/05.두번씩 통합.xlsx,
                 motion energy vs logged joint speed, checked frame by frame on the pitch extrema up to 0.5 Hz)
@@ -249,13 +249,13 @@ def coupling_scene(dur=6.0):
         pill(im, 'Coupled motion: why MPC')
         yield im
 
-# ============ S3: square trajectory (no load, 10.16 cm sides), logged end-effector path + ball afterimage ============
+# ============ S3: square trajectory (no load, 10.15 cm sides), logged end-effector path + ball afterimage ============
 def square_scene():
     a = np.load(D + 'sq_small.npy'); t = a[:, 0]; qpp, qrr = a[:, 12], a[:, 13]
     L = 300.0
     X, Y = L * np.sin(np.radians(qrr)), L * np.cos(np.radians(qpp))
     sx, sy = L * np.sin(np.radians(a[:, 15])), L * np.cos(np.radians(a[:, 14]))
-    hm = L * np.sin(np.radians(9.74))           # commanded half side 50.75 mm (setpoints 90 +- 9.74 deg) -> 10.16 cm sides
+    hm = L * np.sin(np.radians(9.74))           # commanded half side 50.75 mm (setpoints 90 +- 9.74 deg) -> 10.15 cm sides
     # gap between the measured point and the commanded square outline while the square was being traced (whole run)
     mv_i = np.flatnonzero(np.hypot(np.gradient(sx, t), np.gradient(sy, t)) > 0.5)
     mv = (t >= t[mv_i[0]]) & (t <= t[mv_i[-1]])
@@ -281,7 +281,7 @@ def square_scene():
         td = 7.9970 * (tv0 + i / FPS) + 9.130
         im = Image.new('RGB', (W, H), 'white'); im.paste(fr, (0, 0)); g = ImageDraw.Draw(im)
         g.text((x0 + 20, 26), 'Square path in Cartesian space', font=F_H, fill=INK)
-        g.text((x0 + 20, 58), '10.16 cm sides, 80 s per lap, 30 cm rod', font=F_M, fill=(90, 90, 90))
+        g.text((x0 + 20, 58), '10.15 cm sides, 80 s per lap, 30 cm rod', font=F_M, fill=(90, 90, 90))
         cx, cy, half = x0 + 210, 300, 170
         k = lambda v: v / hm * 160.3
         # drawn as the camera sees it: the lap's first corner (-x, -y) is top-left in the video, so +x right, +y down

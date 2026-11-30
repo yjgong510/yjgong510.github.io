@@ -54,7 +54,7 @@ def wrist_panel(active):
         g.text(((W - PW) - 28, y), rng, font=F_BODYB if on else F_BODY, fill=BLUE if on else GREY, anchor='ra')
         y += 46
     y += 14
-    for ln in wrap(g, 'Two parallel actuators on a linkage give flexion and adduction; a tendon–pulley turns the third into supination.', F_BODY, (W - PW) - 48):
+    for ln in wrap(g, 'Two parallel actuators on a linkage give flexion–extension and adduction–abduction; a tendon–pulley turns the third into supination–pronation.', F_BODY, (W - PW) - 48):
         g.text((24, y), ln, font=F_BODY, fill=INK); y += 25
     return im
 def s2():

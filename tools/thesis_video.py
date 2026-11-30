@@ -255,7 +255,7 @@ def scene_cec():
         g.text((W - 12, H - 70), 'Numbers: mean of three trials (Table 7.1)', font=F_SUB, fill=(150, 150, 150), anchor='rb')
         pill(im, 'CTC-C-EC · 4×')
         cap = ('C-EC cuts valve edges to 26.5% and on-time to 29.9% of CTC-SMC' if sec < 8.0
-               else 'Trade-off: SMC tracks tighter, C-EC spends far less valve effort')
+               else 'Trade-off: SMC holds steadier, C-EC spends far less valve effort')
         yield caption_band(im, cap)
 
 
