@@ -64,4 +64,8 @@ footer{margin-top:40px;text-align:right;color:var(--muted);font-size:13.5px}
   .item{grid-template-columns:1fr;gap:12px;padding:14px 12px}
   .thumb{max-width:420px}
 }
+.nw{white-space:nowrap}
+/* touch screens: videos autoplay in view (script), so drop the hover wording */
+@media (hover:hover){.if-touch{display:none}}
+@media (hover:none){.if-hover,.hint{display:none}}
 @media (prefers-reduced-motion:reduce){.thumb video{transition:none}}
