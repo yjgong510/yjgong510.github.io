@@ -14,7 +14,7 @@ Personal research homepage of Young Jin Gong, based on [Jon Barron's website tem
 - Each paper or project is one `<div class="item">` block. Add `hl` to the class for a highlighted (first-author) row.
 - A thumbnail with `data-video` shows the image by default and plays the video on hover (autoplays on touch devices).
 - Blocks with `class="is-hidden"` are built but not shown (the GitHub link in the header). Remove that class to show them.
-- The repository is private for now; GitHub Pages serves a private repo only on paid plans, so make it public (or upgrade) when the site is ready to go live.
+- GitHub Pages serves the site at https://yjgong510.github.io/ from the root of `main`, so every push to `main` goes live.
 
 ## Rebuilding the media
 
