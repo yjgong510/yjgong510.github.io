@@ -1,5 +1,6 @@
 % Public CV of Young Jin Gong. Build: cd cv && xelatex cv.tex && cp cv.pdf ../cv.pdf
 % No phone number or home address on purpose: this file is linked from the public homepage.
+% photo.jpg: the 3:4 ID photo at 354x472 px, EXIF removed (same photo as images/profile.jpg).
 \documentclass[10pt,a4paper]{article}
 \usepackage[a4paper,left=18mm,right=18mm,top=16mm,bottom=16mm]{geometry}
 \usepackage{fontspec}
@@ -7,6 +8,7 @@
 % Korean name: Noto Sans CJK KR when installed, otherwise Malgun Gothic (ships with Windows)
 \IfFontExistsTF{Noto Sans CJK KR}{\newfontfamily\kr{Noto Sans CJK KR}}{\newfontfamily\kr{Malgun Gothic}}
 \usepackage{xcolor}
+\usepackage{graphicx}
 \definecolor{accent}{HTML}{1D4E89}
 \definecolor{muted}{HTML}{555555}
 \usepackage[hidelinks,pdftitle={Young Jin Gong - CV},pdfauthor={Young Jin Gong}]{hyperref}
@@ -26,12 +28,17 @@
 
 \begin{document}
 
+\begin{minipage}[c]{\dimexpr\linewidth-27mm\relax}
 {\LARGE\bfseries Young Jin Gong} \quad {\Large\kr 공영진}\\[3pt]
 Researcher, AIDIN Robotics\\[2pt]
 {\color{muted}\href{mailto:androboy510@gmail.com}{androboy510@gmail.com} \enspace·\enspace
-\href{mailto:yj.gong@aidinrobotics.co.kr}{yj.gong@aidinrobotics.co.kr} \enspace·\enspace
+\href{mailto:yj.gong@aidinrobotics.co.kr}{yj.gong@aidinrobotics.co.kr}\\[1pt]
 \href{https://yjgong510.github.io}{yjgong510.github.io} \enspace·\enspace
 \href{https://scholar.google.com/citations?user=_DBvw6cAAAAJ}{Google Scholar}}
+\end{minipage}\hfill
+\begin{minipage}[c]{21mm}
+\includegraphics[width=21mm]{photo.jpg}
+\end{minipage}
 
 \section*{Research Interests}
 Soft pneumatic actuators and multi-DOF joint mechanisms; nonlinear pressure-dynamics modeling; model-based control
@@ -102,5 +109,5 @@ control system and multi-DOF joint mechanisms.}
 \end{tabularx}
 
 \vfill
-{\footnotesize\color{muted} Last updated November 2026}
+{\footnotesize\color{muted} Last updated December 2026}
 \end{document}
